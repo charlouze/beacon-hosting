@@ -2,58 +2,16 @@
 
 ## Boundary
 
-Ce module couvre la session et le jeu qu'elle fait tourner : une session
+Ce contexte couvre la session et le jeu qu'elle fait tourner : une session
 s'ouvre sur un monde, se rejoint, se prolonge et se ferme.
 
 Il ne couvre ni le monde et ses sauvegardes (`monde`), ni les utilisateurs
 (`utilisateur`), ni ce qui se déclare une fois et reste (`infrastructure`).
 
+Il parle à l'hébergeur, chez qui naissent les serveurs de jeu, et à l'éditeur
+de chaque jeu, dont il lit la version publiée.
+
 La forme de l'interface appartient à `.impeccable/DIRECTION.md`.
-
-## Ubiquitous language
-
-| Métier | Code, et libellé s'il diffère | Ce que c'est |
-|---|---|---|
-| session | `Session` | une partie ouverte sur un monde, en cours de son ouverture à la disparition de son serveur ou, quand aucun serveur n'a été créé, à la fin de sa mise en place |
-| serveur de jeu | `HostedServer` | ce qu'une session fait naître chez l'hébergeur, qui fait tourner le jeu et qu'on rejoint |
-| heure de fermeture | `Deadline`, affiché `Closes at` | l'instant auquel une session se ferme |
-| ouvrir une session | `opening` | la faire naître sur un monde |
-| prolonger | `extend` | repousser l'heure de fermeture d'une session |
-| fermer | `requestStop` | demander qu'une session se ferme avant son heure de fermeture |
-| durée d'une session | `sessionDurationMs` | ce qui sépare l'ouverture d'une session de sa première heure de fermeture |
-| pas de prolongation | `extensionStepMs` | ce dont une prolongation repousse l'heure de fermeture |
-| fenêtre de prolongation | `extensionWindowMs` | le temps, avant l'heure de fermeture, pendant lequel prolonger est possible |
-| gabarit | `InstanceSize` | le calibre du serveur de jeu |
-| réglages | `SessionSettings` | la durée d'une session, le pas et la fenêtre de prolongation, et le gabarit |
-| jeu | `Game` | un jeu que Beacon sait faire tourner, désigné par son identité |
-| version d'un jeu | `GameVersion` | ce qui identifie une publication d'un jeu par son éditeur |
-| copie du jeu | `GameCopy` | les fichiers d'un jeu, à l'une de ses versions, que Beacon garde pour ses serveurs de jeu |
-| copie en retard | `behind` | une copie du jeu qui manque, ou qui n'est pas à la version que l'éditeur du jeu publie |
-| point de jonction | `JoinInfo`, affiché `How to join` | les moyens de rejoindre le serveur d'une session |
-| fourchette de disponibilité | `readyWindow`, affiché `Ready between` | les deux heures entre lesquelles le serveur devrait devenir joignable |
-| mise en place | `setup` | ce qu'une session traverse entre son ouverture et son passage en service |
-| vérification préalable | `preflight` | ce que le système vérifie d'une session avant de créer son serveur de jeu |
-| étape | `SetupStep` | l'une des quatre parties d'une mise en place qui suivent sa vérification préalable |
-| activité | `SetupActivity` | ce qu'un serveur de jeu fait à l'intérieur d'une étape |
-| avancement | `SetupProgress` | la part déjà faite de l'activité en cours, ou de l'étape quand elle n'en a pas, en pourcentage |
-| réponse de l'hébergeur | `lastError`, affiché `What the host said` | ce que l'hébergeur a répondu quand la dernière session a échoué |
-| hors service | `IDLE`, affiché `Out of service` | le monde n'a aucune session en cours |
-| en préparation | `PROVISIONING`, affiché `Preparing` | la session se met en place |
-| en service | `RUNNING`, affiché `In service` | on peut rejoindre le monde dans le jeu |
-| en fermeture | `STOPPING`, affiché `Closing` | la session a commencé à se fermer, et n'a pas encore cessé d'être en cours |
-| bloqué | `FAILED`, affiché `Not cleared` | le système n'a pas pu garantir que rien ne subsiste de la session |
-
-### Ce que ce contexte emprunte, et ce qu'il en connaît
-
-| Terme | Ce que ce contexte en connaît, et rien de plus |
-|---|---|
-| `World` (`docs/specs/monde.md`) | ce sur quoi une session s'ouvre : une identité, un jeu, un nom et des membres |
-| `Save` (`docs/specs/monde.md`) | l'état d'un monde à un instant |
-| dernière sauvegarde (`docs/specs/monde.md`) | la sauvegarde arrivée le plus récemment dans son monde, produite par une session ou déposée |
-| membre, `Member` (`docs/specs/monde.md`) | un utilisateur qui appartient à un monde |
-| admin en jeu (`docs/specs/monde.md`) | un utilisateur à qui le jeu d'un monde permet de commander la partie |
-| utilisateur, `User` (`docs/specs/utilisateur.md`) | une personne qui s'est connectée à Beacon, administrateur ou non |
-| administrateur (`docs/specs/utilisateur.md`) | un utilisateur qui a ce rôle dans Beacon, qu'il soit membre d'un monde ou non |
 
 ## Opening a session
 
@@ -62,10 +20,13 @@ sur ce monde.
 
 Le jeu d'une session est celui de son monde, et ne se choisit pas.
 
-Une session a une heure de fermeture dès son ouverture : quatre heures plus
-tard.
+Une session a une heure de fermeture dès son ouverture : la durée d'une
+session plus tard.
 
 Un monde n'a jamais deux sessions en cours à la fois.
+
+Une session ne fait naître qu'un seul serveur de jeu, même quand son ouverture
+est demandée deux fois.
 
 Qui ouvre une session sur un monde qui en a déjà une en cours apprend qu'elle
 existe.
@@ -130,6 +91,8 @@ peut pas la finir.
 Une mise en place est abandonnée dès que sa vérification préalable échoue,
 sauf celle d'une session qu'on a fermée pendant cette vérification.
 
+Une mise en place n'est abandonnée qu'une fois.
+
 La vérification préalable d'une session dont le jeu passe par une copie
 n'échoue que dans deux cas : quand cette copie est en retard, et quand le
 système ne peut pas lire la version que l'éditeur du jeu publie.
@@ -145,8 +108,10 @@ Exception : après une mise en place abandonnée à sa vérification préalable,
 l'écran affiche, à la place de l'étape, la vérification préalable et celui de
 ses deux cas d'échec qui s'est produit.
 
-La durée d'une session et le gabarit sont les mêmes pour tous les mondes, et
-seul un administrateur les change.
+Après l'abandon d'une mise en place, l'écran dit si réessayer peut aboutir.
+
+Le gabarit est le même pour tous les mondes, et seul un administrateur le
+change.
 
 ## Seeing a session
 
@@ -154,20 +119,38 @@ Seuls les membres d'un monde et les administrateurs voient sa session en cours,
 et ce que l'écran affiche de sa dernière mise en place quand elle a été
 abandonnée.
 
+Quand l'état d'une session ne peut pas être lu, l'écran le dit et n'en affiche
+aucun.
+
 ## Joining
 
 Le point de jonction d'une session donne tous les moyens de rejoindre que son
 jeu offre.
+
+Une session n'entre en service qu'une fois son point de jonction publié.
+
+Le point de jonction ne s'affiche que pour une session en service.
+
+Un point de jonction qui ne désigne pas le monde ouvert n'est jamais publié, et
+la mise en place est abandonnée.
+
+Un point de jonction incomplet ne s'affiche pas.
+
+Le point de jonction ne montre jamais un moyen de rejoindre qui désigne un
+autre serveur que celui de la session.
+
+Deux mondes n'ont jamais le même nom d'hôte.
 
 ## Extending a session
 
 Seuls les membres d'un monde et les administrateurs peuvent prolonger sa
 session.
 
-Une prolongation repousse l'heure de fermeture d'une heure.
+Seule une session en service se prolonge.
 
-Une prolongation n'est possible que dans les trente minutes qui précèdent
-l'heure de fermeture.
+Une prolongation repousse l'heure de fermeture du pas de prolongation.
+
+Une prolongation n'est possible que pendant la fenêtre de prolongation.
 
 Hors de cette fenêtre, l'écran dit pourquoi prolonger est impossible.
 
@@ -175,8 +158,10 @@ L'écran annonce à l'avance l'instant où la fenêtre de prolongation s'ouvre.
 
 Le nombre de prolongations d'une session n'a aucun plafond.
 
-Le pas et la fenêtre de prolongation sont les mêmes pour tous les mondes, et
-seul un administrateur les change.
+Deux prolongations demandées au même instant n'en font qu'une.
+
+La durée d'une session, le pas et la fenêtre de prolongation sont les mêmes
+pour tous les mondes, et seul un administrateur les change.
 
 ## Closing a session
 
@@ -190,7 +175,16 @@ Une session qu'on ferme pendant sa vérification préalable cesse d'être en
 cours dès que celle-ci se termine : sa mise en place s'arrête là, et aucun
 serveur de jeu n'est créé pour elle.
 
+Une session qu'on ferme avant que sa vérification préalable ait commencé cesse
+aussitôt d'être en cours, et aucun serveur de jeu n'est créé pour elle.
+
+Une session qui se ferme s'arrête sur une sauvegarde de fin de session avant que
+son serveur de jeu disparaisse.
+
 Une fermeture qui n'aboutit pas est forcée.
+
+Exception : une fermeture forcée détruit le serveur de jeu sans attendre la
+sauvegarde de fin de session.
 
 Aucun serveur de jeu ne coûte hors d'une session en cours.
 
@@ -221,8 +215,14 @@ Aucun état d'une session n'est sans issue.
 Le système retente de détruire ce qui subsiste d'une session bloquée, jusqu'à
 ce qu'il n'en reste rien.
 
+Une session bloquée qui revient hors service garde visible la réponse de
+l'hébergeur.
+
 ## Running a game
 
 Beacon fait tourner chaque jeu tel que son éditeur le publie.
 
 Un serveur de jeu démarre avec les admins en jeu que son monde désigne.
+
+Ce qu'un serveur de jeu sait de ses admins en jeu ne passe pas d'une session à
+la suivante.
