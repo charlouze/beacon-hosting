@@ -14,7 +14,7 @@ mondes, leurs sauvegardes et ce que la règle de durée du stockage en retire
 Il parle aux fournisseurs qui portent le compte — hébergement, stockage, nom de
 domaine, plateforme applicative — et à la forge où vit le dépôt.
 
-## Setting up the account
+## Provisioning the account
 
 Seul l'exploitant lance le provisionnement.
 
