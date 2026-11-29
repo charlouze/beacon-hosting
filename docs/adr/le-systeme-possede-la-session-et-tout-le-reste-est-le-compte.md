@@ -19,4 +19,4 @@ serait alors au système, qui ne le crée ni ne le détruit.
 
 ## Consequences
 
-La mise en place du compte ne revendique ni un serveur de jeu, ni son adresse.
+Le provisionnement du compte ne revendique ni un serveur de jeu, ni son adresse.

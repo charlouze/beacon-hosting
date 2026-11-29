@@ -1,9 +1,9 @@
-# La mise en place du compte est un outil sans état
+# Le provisionnement du compte est un outil sans état
 
-La mise en place du compte est un outil du dépôt, sans état : il lit ce que le
-compte porte, calcule l'écart avec ce qui est déclaré et le comble, sans tenir
-de registre de ce qu'il a créé. Il détruit une ressource quand converger le
-demande, jamais une ressource qui porte du contenu. Relancé, il arrive ainsi
+Le provisionnement du compte est un outil du dépôt, sans état : il lit ce que
+le compte porte, calcule l'écart avec ce qui est déclaré et le comble, sans
+tenir de registre de ce qu'il a créé. Il détruit une ressource quand converger
+le demande, jamais une ressource qui porte du contenu. Relancé, il arrive ainsi
 toujours au même compte, et aucun changement de nom n'emporte un seau et les
 mondes qu'il contient.
 
