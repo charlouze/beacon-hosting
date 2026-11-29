@@ -173,6 +173,12 @@ Le déploiement Firebase, lui, s'authentifie par **identité fédérée GitHub
 (OIDC)** vers un compte de service dédié — aucune clé de longue durée
 entreposée.
 
+**La clé qui monte sur un serveur de jeu a pour projet par défaut celui où elle
+écrit.** Une clé Scaleway ne résout les seaux que dans son projet par défaut :
+une règle IAM portée sur un autre projet n'y donne aucun accès. Avec le mauvais
+projet par défaut, la première sauvegarde échoue en `403` sur son `PutObject`,
+et aucun message ne nomme le projet.
+
 ## Ce qui a été écarté, et ce qui reste en repli
 
 **OVH** a été le choix initial, écarté le 2026-09-03 pour le calcul et le
