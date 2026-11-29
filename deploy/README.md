@@ -15,7 +15,7 @@ geste, et c'est tout ce qu'elle ajoute.
 | L'image du compagnon | un tag `companion-v*` poussé à la main |
 | Les fichiers de jeu, les mondes | `npx nx run game-depot:push` / `:update`, `world-depot:adopt` / `:retrieve` |
 | L'instance, son disque, l'IP flottante, l'IP du sous-domaine | personne. **Le système les crée en tournant**, et les réconcilie par tag |
-| Les conteneurs, les unités, les montages de la machine | personne. `cloud-init/` les décrit, la Function qui provisionne les pose |
+| Les conteneurs, les unités, les montages de la machine | personne. `cloud-init/` les décrit, la Function de mise en place les pose |
 
 Les deux lignes qui n'ont pas de commande rejouable — la console et les JSON de
 `scaleway/` — sont les deux que la tranche 6 reprend. Les autres se relancent
@@ -24,12 +24,12 @@ sans risque : elles ne font rien quand il n'y a rien à faire.
 ## `cloud-init/`
 
 Le projet `@beacon/cloud-init` : le catalogue par jeu, et le `cloud-init` que la
-Function pose sur l'instance au provisionnement. C'est **le seul endroit du
+Function pose sur l'instance à la mise en place. C'est **le seul endroit du
 dépôt** qui sait qu'un serveur Enshrouded écoute en `15637/udp`, quelle image le
 lance et par quelle variable passe son mot de passe (§4 du spec).
 
 Le gabarit et le `docker-compose` y sont du TypeScript et non des fichiers du
-disque : la Function qui provisionne est un bundle, et un fichier lu au chemin
+disque : la Function de mise en place est un bundle, et un fichier lu au chemin
 relatif du module y serait introuvable — correct en test, absent en production.
 
 Les lire au terminal :

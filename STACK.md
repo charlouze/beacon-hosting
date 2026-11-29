@@ -152,7 +152,7 @@ rend la main tant que le conteneur du jeu n'existe pas — mesuré les 2026-10-1
 et 2026-10-12, section P de `probe/RESULTS.md`.
 
 Toutes sont référencées par un **tag immuable, jamais `latest`**. Le
-`cloud-init` est écrit au moment du provisionnement : avec un tag mobile, la
+`cloud-init` est écrit au moment de la mise en place : avec un tag mobile, la
 session de ce soir pourrait tirer une image différente de celle qui a été
 testée. Changer de version est un commit, pas un effet de bord.
 
