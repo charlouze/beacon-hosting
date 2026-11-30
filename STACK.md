@@ -152,7 +152,7 @@ rend la main tant que le conteneur du jeu n'existe pas — mesuré les 2026-10-1
 et 2026-10-12, section P de `probe/RESULTS.md`.
 
 Toutes sont référencées par un **tag immuable, jamais `latest`**. Le
-`cloud-init` est écrit au moment du provisionnement : avec un tag mobile, la
+`cloud-init` est écrit au moment de la mise en place : avec un tag mobile, la
 session de ce soir pourrait tirer une image différente de celle qui a été
 testée. Changer de version est un commit, pas un effet de bord.
 
@@ -172,6 +172,12 @@ recalculer à chaque appel.
 Le déploiement Firebase, lui, s'authentifie par **identité fédérée GitHub
 (OIDC)** vers un compte de service dédié — aucune clé de longue durée
 entreposée.
+
+**La clé qui monte sur un serveur de jeu a pour projet par défaut celui où elle
+écrit.** Une clé Scaleway ne résout les seaux que dans son projet par défaut :
+une règle IAM portée sur un autre projet n'y donne aucun accès. Avec le mauvais
+projet par défaut, la première sauvegarde échoue en `403` sur son `PutObject`,
+et aucun message ne nomme le projet.
 
 ## Ce qui a été écarté, et ce qui reste en repli
 

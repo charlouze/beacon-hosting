@@ -3,9 +3,9 @@
 Serveurs de jeu à la demande, pour des groupes de trois ou quatre amis, chacun
 sur son monde. Le serveur n'existe
 que pendant les sessions de jeu : il naît avec son heure de fin déjà fixée,
-prolongeable d'une heure autant de fois qu'on veut mais seulement dans les
-trente dernières minutes. Ce n'est pas une limite de durée, c'est l'obligation
-qu'un humain éveillé reclique — et c'est tout le produit.
+prolongeable autant de fois qu'on veut mais seulement quand elle approche.
+Ce n'est pas une limite de durée, c'est l'obligation qu'un humain éveillé
+reclique — et c'est tout le produit.
 
 **Aucun jeu n'est nommé ici, ni dans une spec.** Lesquels sont hébergés est
 une décision d'implémentation, qui vit dans le code et bouge avec lui ; une spec
@@ -141,20 +141,20 @@ Elle est du contenu ; le seau est la ressource, et le seau est au compte.
 
 Trois conséquences, et ce sont elles qu'une proposition touche sans le vouloir :
 
-- **Aucun outil de mise en place n'acquiert de verbe de destruction.** Il déclare
-  le contenant, jamais le contenu. Il reste **sans état** : il lit ce qui existe,
-  comble l'écart avec ce qui est déclaré, et ne tient aucun registre de ce qu'il
-  croit avoir créé — donc il n'a pas de notion de « remplacer », donc il n'existe
-  aucun chemin par lequel un changement de nom emporte un seau et les mondes
-  dedans.
+- **Aucun outil de provisionnement n'acquiert de verbe de destruction.** Il
+  déclare le contenant, jamais le contenu. Il reste **sans état** : il lit ce
+  qui existe, comble l'écart avec ce qui est déclaré, et ne tient aucun registre
+  de ce qu'il croit avoir créé — donc il n'a pas de notion de « remplacer », donc
+  il n'existe aucun chemin par lequel un changement de nom emporte un seau et
+  les mondes dedans.
 - **Un enregistrement DNS se déclare en existence, jamais en valeur.** Le
   *record* survit aux sessions, c'est le compte ; son *IP* est réécrite à chaque
   session, c'est la session. Déclarer la valeur repointerait un sous-domaine vers
   une session morte pendant qu'une autre tourne.
-- **Le watchdog garde seul ce qui meurt avec la session.** Un outil de mise en
-  place qui croirait le détenir se battrait avec lui — et il gagne, parce qu'il
-  tourne en boucle quand l'autre attend qu'on le lance. Deux outils sur le même
-  objet est une guerre d'états.
+- **Le watchdog garde seul ce qui meurt avec la session.** Un outil de
+  provisionnement qui croirait le détenir se battrait avec lui — et il gagne,
+  parce qu'il tourne en boucle quand l'autre attend qu'on le lance. Deux outils
+  sur le même objet est une guerre d'états.
 
 ## Où en est le projet
 
